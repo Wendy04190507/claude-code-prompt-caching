@@ -1,0 +1,16 @@
+{
+  "name": "claude-code-prompt-caching",
+  "description": "Guide for structuring Anthropic API prompts to maximize prompt cache hit rate — reduce input costs by up to 90%",
+  "owner": {
+    "name": "Wendy04190507",
+    "url": "https://github.com/Wendy04190507"
+  },
+  "plugins": [
+    {
+      "name": "maximizing-cache-hit-rate",
+      "description": "Use when building Anthropic API apps with prompt caching — teaches waterfall layout, prefix model, minimum thresholds, and cache warming to achieve 80%+ cache hit rates",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}
