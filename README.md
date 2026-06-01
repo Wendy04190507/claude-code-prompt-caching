@@ -60,15 +60,17 @@ cp claude-code-prompt-caching/skills/maximizing-cache-hit-rate/SKILL.md \
 # 重启 Claude Code，技能自动生效
 ```
 
-### 效果数据
+### 预估节省
 
-基于 TDD 测试的实测数据：
+基于 Anthropic 缓存定价模型（缓存读取 = 10% 原价）的理论估算：
 
-| 场景 | 调用次数 | 无技能消耗 | 有技能消耗 | 节省 |
-|------|---------|-----------|-----------|------|
-| 多轮客服聊天 | 50 轮 | 160,000 tokens | 18,880 tokens | **-88%** |
-| RAG 文档问答 | 100 次 | 350,000 tokens | 216,350 tokens | **-38%** |
-| 多租户 SaaS | 1,000 次 | 4,500,000 tokens | 1,353,150 tokens | **-70%** |
+| 场景 | 调用次数 | 无缓存消耗 | 正确缓存后消耗 | 节省 |
+|------|---------|-----------|--------------|------|
+| 多轮客服聊天 | 50 轮 | ~160,000 tokens | ~18,880 tokens | **~88%** |
+| RAG 文档问答 | 100 次 | ~350,000 tokens | ~216,350 tokens | **~38%** |
+| 多租户 SaaS | 1,000 次 | ~4,500,000 tokens | ~1,353,150 tokens | **~70%** |
+
+*注：上述为基于缓存定价公式的理论估算。实际节省取决于静态内容占比、调用频率和缓存 TTL 窗口。*
 
 ### 技能内容
 
@@ -139,15 +141,17 @@ cp claude-code-prompt-caching/skills/maximizing-cache-hit-rate/SKILL.md \
 # Restart Claude Code — the skill auto-loads from ~/.claude/skills/
 ```
 
-### Measured Results
+### Estimated Savings
 
-From TDD-verified testing:
+Based on Anthropic's cache pricing model (cache reads = 10% of base price):
 
-| Scenario | Calls | Without Skill | With Skill | Savings |
-|----------|-------|---------------|------------|---------|
-| Multi-turn chatbot | 50 turns | 160,000 tokens | 18,880 tokens | **-88%** |
-| RAG Q&A | 100 queries | 350,000 tokens | 216,350 tokens | **-38%** |
-| Multi-tenant SaaS | 1,000 requests | 4,500,000 tokens | 1,353,150 tokens | **-70%** |
+| Scenario | Calls | No Cache | With Correct Cache | Savings |
+|----------|-------|----------|-------------------|---------|
+| Multi-turn chatbot | 50 turns | ~160,000 tokens | ~18,880 tokens | **~88%** |
+| RAG Q&A | 100 queries | ~350,000 tokens | ~216,350 tokens | **~38%** |
+| Multi-tenant SaaS | 1,000 requests | ~4,500,000 tokens | ~1,353,150 tokens | **~70%** |
+
+*Note: These are theoretical estimates based on cache pricing formulas. Actual savings depend on static content ratio, call frequency, and cache TTL windows.*
 
 ### Skill Contents
 
